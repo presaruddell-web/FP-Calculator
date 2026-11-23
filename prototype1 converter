@@ -1,0 +1,36 @@
+# use if you like, every case turns what the user will type into bits. Which will convert into the other formats. 
+import struct
+
+print("Select Input format for first #\n")
+print("""
+1. Floating Point\n
+2. Binary\n
+3. Hexadecimal\n
+4. SEM""")
+
+format=int(input("Desired Format: "))
+
+#Every case ends with "bits", the number as one 32 bit pattern
+match format:
+  case 1:
+    value1 = float(input("Floating Point Number: "))
+    bits = struct.unpack(">I", struct.pack(">f", value1))[0]
+  case 2:
+    value1 = input("Binary Number (32 digits): ")
+    bits = int(value1,2)
+  case 3:
+    value1 = input("Hexadecimal Number (8 digits): ")
+    bits = int(value1,16)
+  case 4:
+    sign = input("Sign (0 or 1): ")
+    exponent = input("Exponent (8 digits): ")
+    mantissa = input("Mantissa (23 digits): ")
+    bits = int(sign + exponent + mantissa,2)
+
+#Prints the number in all formats
+allBits = f"{bits:032b}"
+decimalValue = struct.unpack(">f", struct.pack(">I", bits))[0]
+
+print("SEM:", allBits[0], allBits[1:9], allBits[9:])
+print("FP:", f"{decimalValue:.9g}")
+print("Hex:", f"0x{bits:08X}")
