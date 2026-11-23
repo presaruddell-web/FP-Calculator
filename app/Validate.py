@@ -107,12 +107,35 @@ class FPSans(SanitizeInput):
         for typ in (int,float):
             try:
                 num = typ(inp)
+                #Tempfix
                 if isinstance(num, float) and not m.isfinite(num):
                     return None
                 return num 
             except (ValueError, TypeError):
                     continue
         return None
+        
+class BNSans(SanitizeInput):
 
+    #This sanitizes the input binary (basex2) string and returns a list of our binary nums
+    @classmethod
+    def cleanInput(cls,inp) -> list:
+        super().isAllowedInput(inp)
+        cinput = super().cleanInput(inp)
+        finIn = [ip if (ip := cls.parseNum(cinp)) is not None else cinp for cinp in cinput]
+        if finIn:
+            return finIn
+        else:
+            raise TypeError("Invalid Input")        
+
+    @staticmethod
+    def parseNum(inp):
+        try:
+            num = int(inp, 2)
+            #Again again, will autoconvert to int since all bin are int in python, but I will recast to str
+            return bin(num)
+        except (ValueError, TypeError):
+            return None
+        
     
          
