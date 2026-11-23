@@ -1,4 +1,5 @@
 #this file is just to put some sanitizer stuff
+#Note, might add a converter to create Num object from input
 
 #HEAVY WIP 
 #REPEAT, WIP!!!!!!!!
@@ -61,7 +62,8 @@ class HexSans(SanitizeInput):
             return hex(num) 
         except (ValueError, TypeError):
             return None
-
+#TODO Clean this up to be Sign Exponent Mantissa input
+#Will do later when I feel like it
 class SEMSans(SanitizeInput):
 
     #Sanitizes SEM and will return a list of str SEM
