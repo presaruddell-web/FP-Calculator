@@ -21,7 +21,7 @@ class SanitizeInput:
         
         #how is this going to work? are we feeding it str (easiest), num (annoying but easy), or Num class (harder but way more convienient) It'll start as string regardless, but it's important to know.
         #Also is it a string of inputs "1 + 2" or is it "1" "+" "2" or just "232 232 24" or "3434"
-        if isinstance(inp, str):
+        if not isinstance(inp, str):
            raise TypeError("Not a valid input")
             
 
