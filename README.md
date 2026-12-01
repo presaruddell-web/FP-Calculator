@@ -1,14 +1,11 @@
 # FP-Calculator
-DUDE!!!!
-Placeholder text README
-Just like, it not empty repo now
 
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHHHHHHHHHHHHHH!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#Checklist
 
-HE JUST LIKE ME FR!!!!
+Input Validation
 
 #TODO
 
-Real README
-
-Cry
+Build front-end app
+Testing suite
+Refactor back-end to implement validation and interface with front-end
