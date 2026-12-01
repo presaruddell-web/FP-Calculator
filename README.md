@@ -14,6 +14,8 @@ Testing suite
 
 Refactor back-end to implement validation and interface with front-end
 
+Write meaningful Error Messages
+
 Write the BAT/SH file to start up the app
 
 #NOTE
