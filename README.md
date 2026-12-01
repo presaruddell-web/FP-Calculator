@@ -4,9 +4,11 @@
 
 Input Validation
 
+Built front-end UI
+
 #TODO
 
-Build front-end app
+Wire up front-end to back-end logic
 
 Testing suite
 
