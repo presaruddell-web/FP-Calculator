@@ -21,3 +21,7 @@ Write the BAT/SH file to start up the app
 #NOTE
 
 To view the UI, download entire templated folder and open index.html in a browser tab
+
+#Message of the Day
+
+Aight guys, Imma go home
