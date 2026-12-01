@@ -1,11 +1,3 @@
-#this file is just to put some sanitizer stuff
-
-#HEAVY WIP 
-#REPEAT, WIP!!!!!!!!
-
-#Aight gng Imma kermit sudoku
-
-#can remove if numpy is 
 import numpy as n
 import math as m
 from abc import ABC as Ab
@@ -59,7 +51,7 @@ class Num(SanitizeInput):
     def __init__(self, val: list[str]):
         #self.tp = int(tp)
         self.val = val
-        self.disp = ""
+        self.raw = ""
         self.bit = 0
 
     #I could sep but... I don't care
@@ -67,11 +59,52 @@ class Num(SanitizeInput):
         #d = ""
         #v = 0.0
         #b = 0
-        self.disp = d
+        self.raw = d
         self.val = v
-        self.bit = b
+        self.bit = int(b) & 0xFFFFFFFF
 
-class Hex(Num):
+    #THESE ARE THE REAL DISPLAYS TO OUTPUT
+    @property
+    def disHex(self) -> str:
+        return f"{self.bit:08X}"
+
+    @property
+    def disFP(self) -> str:
+        return f"{self.val:.9g}"
+
+    @property
+    def disBin(self) -> str:
+        return f"{self.bit:032b}"
+
+    @property
+    def disSEM(self) -> str:
+        b = self.disBin
+        return f"{b[0]} {b[1:9]} {b[9:]}"
+
+class FP(Num):
+
+    def __init__(self,val):
+        #I'll just grab the first hex at l[0]
+        super().__init__(self.cleanInput(val))
+        self.evalToNum()
+
+    #This sanitizes the input float string and returns a list of our floats/ints as numbers
+    #def cleanInput(self,inp) -> list:
+        #return super().cleanInput(inp)
+            
+    def evalToNum(self):
+        d = self.val[0] 
+        v = float(d)
+        b = int(n.float32(v).view(n.uint32))
+        super().evalToNum(d,v,b)
+
+    def parseNum(self,inp):
+        num = float(inp)
+        if not m.isfinite(n.float32(num)):
+            raise ValueError("Value is not finite or it exceeds 32-bits")
+        return inp
+
+class HEX(Num):
 
     def __init__(self,val):
         #I'll just grab the first hex at l[0]
@@ -89,22 +122,65 @@ class Hex(Num):
         super().evalToNum(d,v,b)
 
     def parseNum(self,inp):
-        num = int(inp, 16)
+        #Validate size too
+        cln = inp.strip().removeprefix("0x").removeprefix("0X")
+        if cln.startswith("-") or len(cln) > 8:
+            raise ValueError("")
+        num = int(cln, 16)
         #realistcally this here could autoconvert the hex into an int but I'll recast as str for now
         return hex(num)         
 
+class StdHEX(FP):
+
+    def parseNum(self,inp):
+        return super().parseNum(str(int(inp, 16)))
 
 class SEM(Num):
 
     def __init__(self,val):
-        if isinstance(val,list):
-            l = []
-            for e in val:
-                l.append(self.cleanInput(e)[0])
-            super().__init__(l)
-        else:
-            super().__init__(self.cleanInput(val))
-        self.evalToNum()
+        if isinstance(val, str):
+            val = val.strip().split()
+        elif not isinstance(val, list):
+            raise TypeError
+
+        if len(val) == 1 and len(val[0]) == 32:
+            s = val[0]
+            val = [s[0], s[1:9], s[9:]]
+        
+        if len(val) != 3:
+            raise ValueError("Expected 3 parts")
+            
+        l = []
+        for p, maxx in zip(val, (1,8,23)):
+            cln = self.cleanInput(p)[0]
+            if len(cln) > maxx:
+                    raise ValueError(f"Part exceeds the {maxx} bits limit")
+            l.append(cln.zfill(maxx))
+        super().__init__(l)
+        #else:
+        #super().__init__(self.cleanInput(val))
+        self.evalToNum()     
+            #i = 1
+            #try:
+            ##    for e in val:
+            #        #the first hack cuz I'm lazy
+            #        match i:
+            #            case 1:
+            #                if len(e) > 1:
+            #                    raise ValueError
+            #            case 2:
+            #                if len(e) > 8:
+            #                    raise ValueError
+            #            case 3:
+            #                if len(e) > 23:
+            #                    raise ValueError
+
+            #        l.append(self.cleanInput(e)[0])
+            #        i += 1
+            #except(ValueError,TypeError):
+            #    l = []
+            
+            
 
     #This sanitizes the input float string and returns a list of our floats/ints as numbers
     #def cleanInput(self,inp) -> list:
@@ -117,32 +193,11 @@ class SEM(Num):
         super().evalToNum(d,v,b)
 
     def parseNum(self,inp):
+        if any(nono not in "01" for nono in inp):
+            raise ValueError
         int(inp, 2)
         return inp    
     
-class FP(Num):
-
-    def __init__(self,val):
-        #I'll just grab the first hex at l[0]
-        super().__init__(self.cleanInput(val))
-        self.evalToNum()
-
-    #This sanitizes the input float string and returns a list of our floats/ints as numbers
-    #def cleanInput(self,inp) -> list:
-        #return super().cleanInput(inp)
-            
-    def evalToNum(self):
-        d = self.val[0] 
-        v = float(d)
-        b = n.float32(v).view(n.uint32)
-        super().evalToNum(d,v,b)
-
-    def parseNum(self,inp):
-        num = float(inp)
-        if isinstance(num, float) and not m.isfinite(num):
-            raise ValueError("Value is not finite")
-        return inp
-
 class BN(Num):
 
     def __init__(self,val):
@@ -161,10 +216,16 @@ class BN(Num):
         super().evalToNum(d,v,b)
 
     def parseNum(self,inp):
-        int(inp, 2)
-        return inp     
+        cln = inp.strip().removeprefix("0b").removeprefix("0B")
+        if cln.startswith("-") or len(cln) > 32:
+            raise ValueError("")
+        int(cln, 2)
+        return cln     
 
-     
+class StdBN(FP):
+
+    def parseNum(self, inp):
+       return super().parseNum(str(int(inp,2)))
 
 
     
