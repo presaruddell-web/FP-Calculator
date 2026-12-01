@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FP Calculator App</title>
+    <link rel="stylesheet" href="./styles.css"/>
+  </head>
+  
+  <body>
+    <main id="calc-container">
+      
+      <header class="app-head">
+        <h1>IEEE 754 Calculator</h1>
+      </header>
+      
+      <section class="calc-sec" id="type-sel">
+        <h2>Select Input Types</h2>
+        <div class="grid">
+          <div class="fields">
+            <label for="sel-1">Type Input 1</label>
+            <select id="sel-1">
+              <option value="" disabled>Select Datatype 1...</option>
+              <option value="Float">IEEE 754 Floating Point</option>
+              <option value="stdFloat">Floating Point</option>
+              <option value="Int">Integer</option>
+              <option value="Bin">IEEE 754 Binary</option>
+              <option value="stdBin">Binary</option>
+              <option value="stdHex">IEEE 754 Hexadecimal</option>
+              <option value="Hex">Hexidecimal</option>
+              <option value="Sem">IEEE 754 SEM</option>
+            </select>
+          </div>
+
+          <div class="fields">
+            <label for="sel-2">Type Input 2</label>
+            <select id="sel-2">
+              <option value="" disabled>Select Datatype 2...</option>
+              <option value="None">None</option>
+              <option value="Float">IEEE 754 Floating Point</option>
+              <option value="stdFloat">Floating Point</option>
+              <option value="Int">Integer</option>
+              <option value="Bin">IEEE 754 Binary</option>
+              <option value="stdBin">Binary</option>
+              <option value="stdHex">IEEE 754 Hexadecimal</option>
+              <option value="Hex">Hexidecimal</option>
+              <option value="Sem">IEEE 754 SEM</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="calc-sec" id="input-sec">
+        <h2>Enter Values &amp; Operation</h2>
+        <div class="grid">
+          <div class="fields">
+            <label for="in-1">Input 1</label>
+            <input id="in-1" type="text" placeholder="First Number..."/>
+          </div>
+
+          <div class="fields">
+            <label for="in-2">Input 2</label>
+            <input id="in-2" type="text" placeholder="Second Number (Optional)..."/>
+          </div>
+        </div>
+
+        <div class="operations">
+          <div class="fields">
+            <label for="op-sel">Operation</label>
+            <select id="op-sel">
+              <option value="add">+ (Add)</option>
+              <option value="subtract">- (Subtract)</option>
+              <option value="multiply">* (Multiply)</option>
+              <option value="divide">/ (Divide)</option>            
+            </select>
+          </div>
+          <button id="calc-btn" type="button">Calculate</button>
+        </div>
+      </section>
+
+      <section class="result-container" id="out-sec">
+        <h2>IEEE 754 Results</h2>
+        <p id="err-msg" class="err-txt" hidden></p>
+        <div class="results">
+          <span class="result-label">SEM</span>
+          <span id="sem-result" class="result-val">—</span>
+        </div>
+        <div class="results">
+          <span class="result-label">Floating Point</span>
+          <span id="fp-result" class="result-val">—</span>
+        </div>
+        <div class="results">
+          <span class="result-label">Hexadecimal</span>
+          <span id="hex-result" class="result-val">—</span>
+        </div>
+      </section>
+
+
+
+      
+    </main>
+  </body>
+  <script src="./script.js"></script>
+</html>

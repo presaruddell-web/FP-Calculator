@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: blanchedalmond;
+    color:black;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 2rem;
+}
+
+#calc-container {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.app-head {
+    text-align: center;
+    padding-bottom: 0.5rem;
+}
+
+.app-head h1 {
+    font-size: 1.75rem;
+    color: black;
+
+}
+
+.calc-section {
+    background: white;
+    border: 1px solid grey;
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05)
+
+}
+
+.calc-section h2 {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color:black;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid white;
+    padding-bottom: 0.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #263449;
+}
+
+select,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #4a80f5;
+    box-shadow: 0 0 0 3px rgba(27, 84, 208, 0.15)
+}
+
+select:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #263449;
+    box-shadow: 0 0 0 3px rgba(27, 84, 208, 0.15);
+}
+
+.operations {
+    margin-top: 1rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.operations .fields {
+    flex: 1;
+}
+
+#calc-btn {
+    padding: 0.65rem 1.5rem;
+    background-color: #263449;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #1e401e;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, backround-color 0.15s ease; 
+    user-select: none;
+}
+
+#calc-btn:hover {
+    background-color: #10609c;
+}
+
+#calc-btn:active {
+    transform: translate(1px,1px);
+    box-shadow: 1px 1px 0 #073355;
+    background-color: #073355;
+}
+
+.results {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid white;
+}
+
+.results:last-child {
+    border-bottom: none;
+}
+
+.err-txt {
+    color: red;
+    background: white;
+    border: 1px solid pink;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
