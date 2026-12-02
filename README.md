@@ -25,6 +25,8 @@ Write the BAT/SH file to start up the app
 
 To view the UI, download entire templated folder and open index.html in a browser tab
 
+unverified v0.1 release of app located under releases 
+
 #Message of the Day
 
 Aight guys, Imma go home
