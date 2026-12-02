@@ -1,7 +1,6 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 from pathlib import Path
-import numpy as n
 
 from Validate import BN, FP, HEX, SEM, StdBN, StdHEX
 
