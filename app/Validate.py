@@ -1,11 +1,3 @@
-#this file is just to put some sanitizer stuff
-
-#HEAVY WIP 
-#REPEAT, WIP!!!!!!!!
-
-#Aight gng Imma kermit sudoku
-
-#can remove if numpy is 
 import numpy as n
 import math as m
 from abc import ABC as Ab
