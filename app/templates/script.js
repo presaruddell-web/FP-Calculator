@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const floatRes = document.getElementById("fp-result");
     const hexRes = document.getElementById("hex-result");
 
-
     function toggleIn(){
         const isNone = sel2.value === "None";
         in2.disabled = isNone;
@@ -20,8 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if(isNone){in2.value = ""};
     }
 
-    sel2.addEventListener("change", toggleIn)
+    toggleIn();
 
-    calcButton.addEventListener("click", calculate)
+    sel2.addEventListener("change", toggleIn);
+
+    calcButton.addEventListener("click", calculate);
 
 });
