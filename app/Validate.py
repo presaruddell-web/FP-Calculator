@@ -69,7 +69,7 @@ class Num(SanitizeInput):
 
         f32 = float(n.float32(val))
         bit = int(n.float32(f32).view(n.uint32))
-        ob = cls([f"{f32:.9}"])
+        ob = cls([f"{f32:.9g}"])
         ob.evalToNum(f"{f32:.9g}", f32, bit)
         return ob
 
