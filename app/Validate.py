@@ -1,3 +1,11 @@
+#this file is just to put some sanitizer stuff
+
+#HEAVY WIP 
+#REPEAT, WIP!!!!!!!!
+
+#Aight gng Imma kermit sudoku
+
+#can remove if numpy is 
 import numpy as n
 import math as m
 from abc import ABC as Ab
@@ -62,6 +70,31 @@ class Num(SanitizeInput):
         self.raw = d
         self.val = v
         self.bit = int(b) & 0xFFFFFFFF
+
+    #ONLY FOR USE ON VERIFIED INPUT x_x !!!
+    @classmethod
+    def _to_res32(cls, val) -> "Num":
+
+        f32 = float(n.float32(val))
+        bit = int(n.float32(f32).view(n.uint32))
+        ob = cls([f"{f32:.9}"])
+        ob.evalToNum(f"{f32:.9g}", f32, bit)
+        return ob
+
+    def __add__(self, o: "Num") -> "Num":
+        return Num._to_res32(self.val + o.val)
+
+    def __sub__(self, o: "Num") -> "Num":
+        return Num._to_res32(self.val - o.val)
+
+    def __mul__(self, o: "Num") -> "Num":
+        return Num._to_res32(self.val * o.val)
+
+    def __truediv__(self, o: "Num") -> "Num":
+        if o.val == 0:
+            raise ZeroDivisionError("NO DIVIDE BY ZERO")
+        return Num._to_res32(self.val / o.val)
+
 
     #THESE ARE THE REAL DISPLAYS TO OUTPUT
     @property
