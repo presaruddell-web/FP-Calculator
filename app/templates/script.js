@@ -37,11 +37,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if(!response.ok || !dat.ok){
                 errMsg.textContent = dat.error || "An Error has Occured!!!"
+                errMsg.hidden = false;
+                return;
             }
 
             semRes.textContent = dat.sem;
-            floatRes.textContent = dat.fp
-            hexRes.textContent = dat.hex
+            floatRes.textContent = dat.fp;
+            hexRes.textContent = dat.hex;
 
         } catch (err) {
             errMsg.textContent = "Couldn't connect to server.py";
