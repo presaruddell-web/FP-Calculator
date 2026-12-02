@@ -19,6 +19,38 @@ document.addEventListener("DOMContentLoaded", () => {
         if(isNone){in2.value = ""};
     }
 
+    async function calculate(){
+        errMsg.hidden = true;
+        try{
+            const response = await fetch("/calculate", {
+                method: "POST",
+                body: JSON.stringify({
+                    type1: sel1.value,
+                    val1: in1.value,
+                    type2: sel2.value,
+                    val2: in2.value,
+                    op: op.value,
+                }),
+            });
+
+            const dat = await response.json();
+
+            if(!response.ok || !dat.ok){
+                errMsg.textContent = dat.error || "An Error has Occured!!!"
+            }
+
+            semRes.textContent = dat.sem;
+            floatRes.textContent = dat.fp
+            hexRes.textContent = dat.hex
+
+        } catch (err) {
+            errMsg.textContent = "Couldn't connect to server.py";
+            errMsg.hidden = false;
+        }
+    }
+        
+    
+
     toggleIn();
 
     sel2.addEventListener("change", toggleIn);
